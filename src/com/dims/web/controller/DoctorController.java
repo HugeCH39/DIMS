@@ -136,6 +136,11 @@ public class DoctorController {
 		SimpleDateFormat datetimeFormat = new SimpleDateFormat("yyyy 年 MM 月 dd 日 HH:mm:ss");
 		rx.setPtime(datetimeFormat.parse(tempPdate + " " + tempPtime));
 
+		// Restrict the patient ID to word characters to prevent stored script injection.
+		if (rx.getPid() != null) {
+			rx.setPid(rx.getPid().replaceAll("\\W", ""));
+		}
+
 		String echo = null;
 
 		if ((boolean) req.getSession().getAttribute("type") == true) {
